@@ -1,0 +1,119 @@
+# MeuBolso 💰
+
+Aplicativo mobile de controle financeiro pessoal, desenvolvido em JavaScript com React Native e Expo. Permite registrar receitas e despesas, acompanhar o saldo acumulado e organizar lançamentos por categoria. O objetivo é facilitar o controle cotidiano sem planilhas complexas.
+
+## Funcionalidades
+
+- Login e cadastro com Supabase Auth (e-mail e senha), validação e mensagens de erro.
+- Sessão persistida no AsyncStorage, rotas privadas e logout.
+- Dashboard com saldo total, receitas e despesas de todos os lançamentos.
+- CRUD de lançamentos financeiros com filtros por tipo, atualização ao puxar a lista e confirmação de exclusão.
+- Feedback tátil com Expo Haptics ao salvar/excluir e botão de teste no perfil.
+- Dados armazenados no Supabase/PostgreSQL, com Row Level Security (RLS) por usuário.
+
+## Tecnologias
+
+JavaScript, React Native, Expo SDK 58, React Navigation (Native Stack + Bottom Tabs), Context API, Supabase Auth, PostgreSQL, AsyncStorage, Expo Haptics e react-native-safe-area-context. Os valores são armazenados em centavos inteiros para evitar erros de arredondamento nos cálculos usuais.
+
+## Capturas de tela
+
+**Pendentes:** substitua esta seção por capturas reais feitas no smartphone após configurar o projeto. Não use protótipos como se fossem capturas reais. Salve os arquivos em `screenshots/` com os nomes abaixo e retire os comentários HTML para exibi-los no GitHub.
+
+<!--
+| Login | Dashboard | Lançamentos |
+| --- | --- | --- |
+| ![Login](screenshots/login.png) | ![Dashboard](screenshots/dashboard.png) | ![Lançamentos](screenshots/lancamentos.png) |
+| Formulário | Perfil | Cadastro |
+| ![Formulário](screenshots/formulario.png) | ![Perfil](screenshots/perfil.png) | ![Cadastro](screenshots/cadastro.png) |
+-->
+
+## Como executar
+
+### 1. Pré-requisitos
+
+- Node.js 22.13 ou superior (preferencialmente uma versão LTS atual), npm e Git.
+- Conta gratuita no [Supabase](https://supabase.com/dashboard).
+- Expo Go compatível com SDK 58 instalado no smartphone. Consulte [Expo Go](https://expo.dev/go) se houver incompatibilidade de versão.
+- Computador e celular na mesma rede Wi-Fi e conexão com a internet para o Supabase.
+
+### 2. Configurar o Supabase
+
+1. No painel do Supabase, crie um novo projeto (nome sugerido: `meubolso`). Guarde a senha do banco em local privado; ela não é usada no app.
+2. Abra **SQL Editor > New query**, copie todo o conteúdo de `supabase/schema.sql` e execute com **Run**. Isso cria a tabela `transactions`, as restrições e as quatro políticas RLS.
+3. Em **Authentication**, mantenha o provedor Email habilitado. O cadastro pelo app exige confirmação de e-mail se essa opção estiver habilitada. Para a demonstração, crie um usuário já confirmado pelo painel (passo abaixo), sem desabilitar a confirmação para todos.
+4. No botão **Connect** ou nas configurações de API do projeto, copie a Project URL e a chave **Publishable** (ou a chave legada `anon`). Nunca use `service_role`, chave secreta ou senha do banco no aplicativo.
+5. Na raiz do projeto, copie `.env.example` para `.env`:
+
+```bash
+# Linux/macOS/Git Bash
+cp .env.example .env
+```
+
+```powershell
+# Windows PowerShell
+Copy-Item .env.example .env
+```
+
+Edite o arquivo `.env`:
+
+```dotenv
+EXPO_PUBLIC_SUPABASE_URL=https://seu-projeto.supabase.co
+EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_sua_chave
+```
+
+As variáveis `EXPO_PUBLIC_` ficam acessíveis no bundle do aplicativo; a segurança dos dados depende das políticas RLS, não de esconder a chave pública. O `.env` está no `.gitignore` para evitar publicar configurações acidentalmente.
+
+### 3. Instalar e iniciar
+
+Abra o terminal na pasta `MeuBolso`:
+
+```bash
+npm install
+npx expo install --fix
+npx expo-doctor
+npx expo start
+```
+
+O comando `expo install --fix` é obrigatório nesta primeira instalação: alinha as dependências nativas à versão do SDK instalada. Se o Expo Doctor indicar incompatibilidades, corrija antes da apresentação. Versione o `package-lock.json` gerado após a instalação bem-sucedida.
+
+No Android, abra o Expo Go e escaneie o QR Code; no iPhone, use a câmera. Se a rede local bloquear a conexão, tente `npx expo start --tunnel`. Depois de editar o `.env`, reinicie com `npx expo start --clear`.
+
+### 4. Credenciais de teste
+
+| Campo | Valor sugerido |
+| --- | --- |
+| E-mail | `teste@meubolso.com` |
+| Senha | `MeuBolso@2026` |
+
+
+## Estrutura
+
+```text
+MeuBolso/
+├── App.js
+├── index.js
+├── app.json
+├── package.json
+├── .env.example
+├── src/
+│   ├── components/    # Botões, campos e cartões reutilizáveis
+│   ├── contexts/      # Sessão e estado dos lançamentos
+│   ├── navigation/    # Stack pública/privada e abas
+│   ├── screens/       # Login, cadastro, dashboard, lista, formulário e perfil
+│   ├── services/      # Cliente Supabase e operações CRUD
+│   └── utils/         # Cálculos financeiros e feedback tátil
+├── supabase/schema.sql
+├── screenshots/
+├── tests/
+└── README.md
+```
+
+O `AuthContext` acompanha a sessão do Supabase. O navegador monta apenas o fluxo público ou privado conforme a sessão. O `TransactionContext` compartilha os dados entre dashboard, lista e formulário e é desmontado quando o usuário sai. Os serviços encapsulam as chamadas ao banco. As políticas RLS impedem que uma conta acesse registros de outra conta mesmo por chamadas diretas à API.
+
+## Testes
+
+```bash
+npm test
+```
+
+Testes unitários para conversão monetária, entradas inválidas, saldo positivo/negativo e lista vazia. Além disso, execute o checklist em `TESTES.md` no dispositivo físico. O app precisa de internet para consultar e modificar os lançamentos; não possui sincronização offline.
