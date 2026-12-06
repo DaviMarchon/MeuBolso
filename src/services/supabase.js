@@ -5,5 +5,5 @@ const url = process.env.EXPO_PUBLIC_SUPABASE_URL;
 const key = process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 export const configured = Boolean(url?.startsWith('https://') && !url.includes('SEU-PROJETO') && key && !key.includes('SUA_CHAVE'));
 export const supabase = configured ? createClient(url, key, {
-  auth: { storage: AsyncStorage, autoRefreshToken: true, persistSession: true, detectSessionInUrl: false, lock: processLock }
+  auth: { flowType: 'pkce', storage: AsyncStorage, autoRefreshToken: true, persistSession: true, detectSessionInUrl: false, lock: processLock }
 }) : null;

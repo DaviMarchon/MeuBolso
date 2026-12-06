@@ -1,1 +1,24 @@
-{"expo":{"name":"MeuBolso","slug":"meubolso","version":"1.0.0","orientation":"portrait","userInterfaceStyle":"light","android":{"package":"com.meubolso.app"},"ios":{"bundleIdentifier":"com.meubolso.app"}}}
+{
+  "expo": {
+    "name": "MeuBolso",
+    "slug": "meubolso",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "com.meubolso.app"
+    },
+    "ios": {
+      "bundleIdentifier": "com.meubolso.app"
+    },
+    "scheme": "meubolso",
+    "plugins": [
+      "expo-web-browser"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "fec5a217-86ae-495b-a614-1f5cc45bcb7d"
+      }
+    }
+  }
+}
