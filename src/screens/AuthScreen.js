@@ -4,7 +4,7 @@ import {
   ScrollView, StatusBar, StyleSheet, Text, TextInput, View, useWindowDimensions,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { signInWithGoogle } from '../services/googleLogin';
+import { GoogleLoginError, signInWithGoogle } from '../services/googleLogin';
 import { useAuth } from '../contexts/AuthContext';
 import { Button, ErrorText } from '../components/ui';
 
@@ -62,7 +62,8 @@ export default function AuthScreen({ navigation, route }) {
         await signIn(address, password);
       }
     } catch (e) {
-      if (e?.code === 'invalid_credentials') setError('E-mail ou senha inválidos.');
+      if (method === 'google' && e instanceof GoogleLoginError) setError(e.message);
+      else if (e?.code === 'invalid_credentials') setError('E-mail ou senha inválidos.');
       else if (e?.code === 'email_not_confirmed') setError('Confirme seu e-mail antes de entrar.');
       else setError(method === 'google' ? 'Falha ao entrar com Google. Tente novamente.' :
         register ? 'Não foi possível criar sua conta. Confira os dados e a conexão.' :
