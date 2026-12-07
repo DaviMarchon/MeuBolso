@@ -17,15 +17,19 @@ JavaScript, React Native, Expo SDK 58, React Navigation (Native Stack + Bottom T
 
 ## Capturas de tela
 
-**Pendentes:** substitua esta seção por capturas reais feitas no smartphone após configurar o projeto. Não use protótipos como se fossem capturas reais. Salve os arquivos em `screenshots/` com os nomes abaixo e retire os comentários HTML para exibi-los no GitHub.
+## Capturas de tela
 
-<!--
-| Login | Dashboard | Lançamentos |
-| --- | --- | --- |
-| ![Login](screenshots/login.png) | ![Dashboard](screenshots/dashboard.png) | ![Lançamentos](screenshots/lancamentos.png) |
-| Formulário | Perfil | Cadastro |
-| ![Formulário](screenshots/formulario.png) | ![Perfil](screenshots/perfil.png) | ![Cadastro](screenshots/cadastro.png) |
--->
+| Login | Cadastro |
+|:---:|:---:|
+| <img src="screenshots/Login.png" alt="Tela de login do MeuBolso" width="240"> | <img src="screenshots/Cadastro.png" alt="Tela de cadastro" width="240"> |
+
+| Dashboard | Perfil |
+|:---:|:---:|
+| <img src="screenshots/Dashboard.png" alt="Resumo financeiro" width="240"> | <img src="screenshots/Perfil.png" alt="Perfil do usuário" width="240"> |
+
+| Todos | Receitas | Despesas |
+|:---:|:---:|:---:|
+| <img src="screenshots/lancamentos-1.png" alt="Todos os lançamentos" width="200"> | <img src="screenshots/lancamentos-3.png" alt="Filtro de receitas" width="200"> | <img src="screenshots/lancamentos-2.png" alt="Filtro de despesas" width="200"> |
 
 ## Como executar
 
