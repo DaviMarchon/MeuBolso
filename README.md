@@ -25,11 +25,11 @@ JavaScript, React Native, Expo SDK 58, React Navigation (Native Stack + Bottom T
 
 | Dashboard | Perfil |
 |:---:|:---:|
-| <img src="screenshots/Dashboard.png" alt="Resumo financeiro" width="240"> | <img src="screenshots/Perfil.png" alt="Perfil do usuário" width="240"> |
+| <img src="screenshots/dashboard.png" alt="Resumo financeiro" width="240"> | <img src="screenshots/Perfil.png" alt="Perfil do usuário" width="240"> |
 
 | Todos | Receitas | Despesas |
 |:---:|:---:|:---:|
-| <img src="screenshots/lancamentos-1.png" alt="Todos os lançamentos" width="200"> | <img src="screenshots/lancamentos-3.png" alt="Filtro de receitas" width="200"> | <img src="screenshots/lancamentos-2.png" alt="Filtro de despesas" width="200"> |
+| <img src="screenshots/Lancamentos-1.png" alt="Todos os lançamentos" width="200"> | <img src="screenshots/Lancamentos-3.png" alt="Filtro de receitas" width="200"> | <img src="screenshots/Lancamentos-2.png" alt="Filtro de despesas" width="200"> |
 
 ## Como executar
 
