@@ -1,6 +1,6 @@
-# MeuBolso 💰
+# MeuBolso
 
-Aplicativo mobile de controle financeiro pessoal, desenvolvido em JavaScript com React Native e Expo. Permite registrar receitas e despesas, acompanhar o saldo acumulado e organizar lançamentos por categoria. O objetivo é facilitar o controle cotidiano sem planilhas complexas.
+O MeuBolso é um aplicativo para quem quer anotar os gastos do dia a dia e saber quanto sobrou. Dá para registrar um salário, um almoço ou uma passagem e ver o saldo mudar na hora. Se você digitou um valor errado, pode corrigir o lançamento direto na lista.
 
 ## Funcionalidades
 
@@ -11,11 +11,11 @@ Aplicativo mobile de controle financeiro pessoal, desenvolvido em JavaScript com
 - Feedback tátil com Expo Haptics ao salvar/excluir e botão de teste no perfil.
 - Dados armazenados no Supabase/PostgreSQL, com Row Level Security (RLS) por usuário.
 
-## Tecnologias
+## Como o app foi feito / Tecnologias
 
-JavaScript, React Native, Expo SDK 58, React Navigation (Native Stack + Bottom Tabs), Context API, Supabase Auth, PostgreSQL, AsyncStorage, Expo Haptics e react-native-safe-area-context. Os valores são armazenados em centavos inteiros para evitar erros de arredondamento nos cálculos usuais.
+Desenvolvi o MeuBolso em JavaScript, com React Native e Expo SDK 58. Usei o React Navigation para organizar as abas Resumo, Lançamentos e Perfil. A Context API mantém os dados das telas em sincronia. É por isso que, ao editar uma despesa na lista, o saldo também muda no Resumo.
 
-## Capturas de tela
+O Supabase Auth cuida do login, e o AsyncStorage permite recuperar a sessão quando o app é reaberto. Os lançamentos ficam no PostgreSQL do Supabase, com regras de acesso por usuário. Os valores são guardados em centavos: por exemplo, R$ 12,50 é salvo como 1250, o que evita diferenças de arredondamento ao calcular o saldo.
 
 ## Capturas de tela
 
